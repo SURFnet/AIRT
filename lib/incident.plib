@@ -2344,7 +2344,7 @@ function incidentDetails() {
    $output .= '  <tr valign="top">'.LF;
    $output .= '    <td colspan="2">'.LF;
    $output .= '    <textarea name="logging" class="logging">'.
-       $incident['logging'].'</textarea>'.LF;
+       htmlspecialchars($incident['logging']).'</textarea>'.LF;
    $output .= '</td>'.LF;
    $output .= '  </tr>'.LF;
 

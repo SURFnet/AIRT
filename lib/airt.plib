@@ -357,7 +357,7 @@ function pageHeader($title = '', $options = []) {
    print '<!doctype html>' . LF;
    print '<html lang="' . (explode('_', $_SESSION['language'])[0] ?? 'en') . '">'.LF;
    print '  <head>'.LF;
-   print '      <title>AIRT: ' . $title . ' · ' . $instance . '</title>'.LF;
+   print '      <title>AIRT: ' . htmlspecialchars($title) . ' · ' . $instance . '</title>'.LF;
    print t('     <link href="%url/airt-style.css" rel="stylesheet">'.LF, [
      '%url'=>BASEURL]);
    print '      <link rel="stylesheet" href="extlib/tom-select.default.min.css"><script src="extlib/tom-select.complete.min.js"></script>' . LF;
