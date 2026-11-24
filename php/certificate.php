@@ -45,7 +45,7 @@ $q = q("SELECT id FROM users
         WHERE x509name='%s'
         AND NOT login IS NULL
         AND NOT password IS NULL", array(
-   '%s'=>trim($crt['name'])));
+   '%s'=>db_escape_string(trim($crt['name']))));
 if (($res = db_query($q)) === false) {
     airt_msg(db_errormessage()._(' in ').'certificate.php:'.__LINE__);
     reload(BASEURL.'/login.php');
