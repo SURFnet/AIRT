@@ -2231,7 +2231,7 @@ function listIncidents() {
    $out .= '  </div><!-- block -->'.LF;
    $out .= '</div><!-- bulk-options -->'.LF;
    $out .= '</form>'.LF;
-   $out .= '<br style="clear: both;">'.LF;
+   $out .= '<br class="cleared">'.LF;
 
    if ($archive) {
        pageHeader(_('Incident Archive'), array(
@@ -2277,9 +2277,9 @@ function incidentDetails() {
 
    airt_profile('Incident details page header');
    pageHeader(t(_('Incident %n'), array(
-      '%n'=>normalize_incidentid($incidentid))), array(
+      '%n'=>normalize_incidentid($incidentid))), [
        'menu'=>'incidents',
-       'submenu'=>'incidents'));
+       'submenu'=>'incidents']);
 
    airt_profile('Incident details right align');
    $output = '<div class="right">'.LF;
@@ -2365,9 +2365,9 @@ function incidentDetails() {
 
    $output .= '</table>'.LF;
    $output .= '<input type="submit" name="action" value="'.
-      _('Update').'" class="right btn btn-primary"/>'.LF;
+      _('Update').'" class="right btn btn-primary">'.LF;
    $output .= '</form>'.LF;
-   $output .= '<br style="clear: both;"/>'.LF;
+   $output .= '<br class="cleared">'.LF;
    $output .= '</div> <!-- block -->'.LF;
 
 
@@ -2675,7 +2675,7 @@ function incidentDetails() {
 
    $output .= '</div><!-- column -->'.LF;
 
-   $output .= '<br style="clear: both;" />'.LF;
+   $output .= '<br class="cleared">'.LF;
    $output .= '</div><!-- incident-details -->'.LF;
    print $output;
    pageFooter();

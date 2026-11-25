@@ -439,7 +439,7 @@ function constituencyDetails() {
        '%l'=>_('Delete constituency')));
     print '</div>'.LF;
 
-    print '<div id="constituency-details" style="clear:both;">'.LF;
+    print '<div id="constituency-details" class="cleared">'.LF;
 
     print '<div class="column">'.LF;
 

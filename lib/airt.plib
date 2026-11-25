@@ -442,7 +442,7 @@ function pageHeader($title = '', $options = []) {
  * @in pagefooter The footer of the page
  */
 function pageFooter() {
-    print '<br style="clear: both;">'.LF;
+    print '<br class="cleared">'.LF;
     print '</div><!-- content -->'.LF;
     print '</div><!-- wrapper -->'.LF;
     print '<div id="footer">'.LF;

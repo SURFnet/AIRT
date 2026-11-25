@@ -174,7 +174,7 @@
 
     print '<input type="submit" value="'.strip_tags($submit).'">'.LF;
     print '</form>'.LF;
-    print '<br style="clear: both;" />'.LF;
+    print '<br class="cleared">'.LF;
  }
 
  switch ($action) {

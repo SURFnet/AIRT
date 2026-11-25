@@ -175,7 +175,7 @@ function showMatrix($start, $stop, $showempty) {
        $out .= t('<td>%s</td>'.LF, array('%s'=>$rowsum));
        $out .= '</tr>'.LF;
    }
-   $out .= '<tr style="background-color:lightgray">'.LF;
+   $out .= '<tr>'.LF;
    $out .= '<td>'._('Sum').'</td>'.LF;
    $sum = 0;
    foreach ($types as $t_id => $t_label) {
@@ -360,7 +360,7 @@ function printreport2($start, $stop) {
       $const_sums['created'] += $row['count'];
       $const_sums['open'] += sizeof($o);
    }
-   $out .= '<tr style="background-color:lightgray">'.LF;
+   $out .= '<tr>'.LF;
    $out .= '<td>'._('Sum').'</td>'.LF;
    foreach ($const_sums as $sum) {
       $out .= t('<td>%s</td>'.LF, array('%s'=>htmlentities($sum)));

@@ -253,15 +253,7 @@ font: bold 16px Arial, sans-serif;
 .block table{
 width: 100%;
 }
-/*
-.block table th{
-background-color: #D1D9DF;
-}
 
-.block table td{
-border-bottom: 1px solid #AAA;
-}
-*/
 #history .item{
 padding-left: 10px;
 }
@@ -359,97 +351,6 @@ width: 200px;
 pre{
 white-space: normal;
 }
-
-/*
-#mbox-content {
-  margin-right: 215px;
-  margin-left: 0px;
-  border-right: 1px dotted black;
-  border-left: 1px dotted black;
-  border-top: 1px dotted black;
-}
-
-.mailbox {
-    borderCollapse: "collapse";
-    border-spacing: 0px;
-}
-
-.mailbox th {
-    border-bottom: 1px grey dotted;
-    text-align: center;
-}
-
-.mailbox td {
-    border-bottom: 1px grey dotted;
-    text-align: left;
-}
-
-.mailbox .check {
-    border-right: 1px grey dotted;
-    padding-right: 0.5em;
-}
-
-.mailbox .subject {
-    border-left: 1px grey dotted;
-    padding-left: 0.5em;
-    padding-right: 0.5em;
-    width: 50em;
-}
-
-.mailbox .sender {
-    border-left: 1px grey dotted;
-    padding-right: 0.5em;
-    padding-left: 0.5em;
-    color: 35em;
-}
-
-.mailbox .sender A {
-    color: grey;
-}
-
-.mailbox .subject A {
-    color: grey;
-}
-
-.mailbox .date {
-    border-left: 1px grey dotted;
-    padding-left: 0.5em;
-    width: 19em;
-}
-
-.mailbox .status {
-    border-left: 1px grey dotted;
-    padding-left: 0.5em;
-    width: 8em;
-}
-
-.mailbox .date A {
-    color: grey;
-}
-
-.mail-body {
-    border-top: 1px grey dotted;
-    border-bottom: 1px grey dotted;
-    padding-top: 1.5ex;
-    padding-bottom: 1.5ex;
-}
-
-.mail-headers table {
-    border-spacing: 0px;
-}
-
-.mailbox .unread {
-   font-weight: bold;
-}
-
-.mail-headers .mail-header-name {
-    font-weight: bold;
-}
-
-.mail-headers .mail-header-content {
-    padding-left: 0.5em;
-}
-*/
 
 /*****************************************************************
  * login screen
@@ -616,3 +517,8 @@ height: 300px;
 pre.withscroll {
   overflow: scroll;
 }
+
+.cleared {
+  clear: both;
+}
+
