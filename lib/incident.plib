@@ -2055,7 +2055,7 @@ function listIncidents() {
    }
 
    if ($sortkey == 'severity') {
-       $out .= t('  <th>%l</th>'.LF, array('%l'=>_('Severity')));
+       $out .= t('  <th>%l</th>'.LF, array('%l'=>_('Sev')));
    } else {
        $out .= t('  <th><a
        href="%url/incident.php?page=%p&sortkey=severity&status=%status&state=%state&hideStalled=%h">%l</a></th>'.LF, array(
@@ -2064,7 +2064,7 @@ function listIncidents() {
           '%status'=>$status,
           '%state'=>$state,
           '%h'=>$hideStalled+1,
-          '%l'=>_('Severity')));
+          '%l'=>_('Sev')));
    }
 
    if ($sortkey == 'state') {
@@ -2189,7 +2189,7 @@ function listIncidents() {
              '%fulltype'=>htmlentities($data['type'])
           ]);
           $out .= t('   <td>%severity</td>'.LF, [
-             '%severity'=>htmlentities($SEVERITIES[$data['severity']])
+             '%severity'=>htmlentities(str_replace('medium','med',$SEVERITIES[$data['severity']]))
           ]);
           $out .= t('   <td title="%fullstate">%state</td>'.LF, [
              '%state'=>htmlentities(substr($data['state'],0,3)),
