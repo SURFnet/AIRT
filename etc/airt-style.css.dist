@@ -5,7 +5,7 @@ border: 1px solid red;
 body {
 	margin: 0;
 	padding: 0;
-	background-color: #87CEFA;
+	background-color: #CCCEFD;
 	font: 12px Verdana, Arial, Helvetica, sans-serif;
 	text-align: center;
 	line-height: 1em;

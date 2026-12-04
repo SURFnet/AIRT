@@ -1892,6 +1892,9 @@ function listIncidents() {
       case 'severity':
          $sqlfilter .= ' ORDER BY severity';
          break;
+      case 'desc':
+         $sqlfilter .= ' ORDER BY short_desc';
+         break;
       case 'updated':
          $sqlfilter .= ' ORDER BY updated';
          break;
@@ -2065,16 +2068,29 @@ function listIncidents() {
    }
 
    if ($sortkey == 'state') {
-       $out .= t('  <th>%l</th>'.LF, array('%l'=>_('State')));
+       $out .= t('  <th>%l</th>'.LF, ['%l'=>_('State')]);
    } else {
        $out .= t('  <th><a
-       href="%url/incident.php?page=%p&sortkey=state&state=%state&status=%status&hideStalled=%h">%l</a></th>'.LF, array(
+       href="%url/incident.php?page=%p&sortkey=state&state=%state&status=%status&hideStalled=%h">%l</a></th>'.LF, [
           '%p'=>$page,
           '%url'=>BASEURL,
           '%status'=>$status,
           '%state'=>$state,
           '%h'=>$hideStalled+1,
-          '%l'=>_('State')));
+          '%l'=>_('State')]);
+   }
+   
+   if ($sortkey == 'desc') {
+       $out .= t('  <th>%l</th>'.LF, ['%l'=>_('Summary')]);
+   } else {
+       $out .= t('  <th><a
+       href="%url/incident.php?page=%p&sortkey=desc&state=%state&status=%status&hideStalled=%h">%l</a></th>'.LF, [
+          '%url'=>BASEURL,
+          '%p'=>$page,
+          '%status'=>$status,
+          '%state'=>$state,
+          '%h'=>$hideStalled+1,
+          '%l'=>_('Summary')]);
    }
 
    if ($sortkey == 'created') {
@@ -2168,12 +2184,21 @@ function listIncidents() {
                      '%constituency'=>htmlentities($constituency)));
               }
           }
-          $out .= t('   <td>%type</td>'.LF, array(
-             '%type'=>htmlentities($data['type'])));
-          $out .= t('   <td>%severity</td>'.LF, array(
-             '%severity'=>htmlentities($SEVERITIES[$data['severity']])));
-          $out .= t('   <td>%state</td>'.LF, array(
-             '%state'=>htmlentities($data['state'])));
+          $out .= t('   <td title="%fulltype">%type</td>'.LF, [
+             '%type'=>htmlentities(substr($data['type'],0,3)),
+             '%fulltype'=>htmlentities($data['type'])
+          ]);
+          $out .= t('   <td>%severity</td>'.LF, [
+             '%severity'=>htmlentities($SEVERITIES[$data['severity']])
+          ]);
+          $out .= t('   <td title="%fullstate">%state</td>'.LF, [
+             '%state'=>htmlentities(substr($data['state'],0,3)),
+             '%fullstate'=>htmlentities($data['state'])
+          ]);
+          $out .= t('   <td title="%fulldesc">%desc</td>'.LF, [
+             '%desc'=>htmlentities(substr($data['desc'],0,15)),
+             '%fulldesc'=>htmlentities($data['desc'])
+          ]);
           $out .= t('   <td>%created</td>'.LF, array(
              '%created'=>Date('d M Y', $data['created'])));
           $out .= t('   <td>%updated</td>'.LF, array(
