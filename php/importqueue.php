@@ -160,19 +160,19 @@ switch (strtolower($action)) {
       $out = '<table>'.LF;
       $out .= '<tr>'.LF;
       $out .= '  <td>'._('Status').'</td>'.LF;
-      $out .= '  <td>'.$item['status'].'</td>'.LF;
+      $out .= '  <td>'.htmlspecialchars($item['status']).'</td>'.LF;
       $out .= '</tr>'.LF;
       $out .= '<tr>'.LF;
       $out .= '  <td>'._('Sender').'</td>'.LF;
-      $out .= '  <td>'.$item['sender'].'</td>'.LF;
+      $out .= '  <td>'.htmlspecialchars($item['sender']).'</td>'.LF;
       $out .= '</tr>'.LF;
       $out .= '<tr>'.LF;
       $out .= '  <td>'._('Type').'</td>'.LF;
-      $out .= '  <td>'.$item['type'].'</td>'.LF;
+      $out .= '  <td>'.htmlspecialchars($item['type']).'</td>'.LF;
       $out .= '</tr>'.LF;
       $out .= '<tr>'.LF;
       $out .= '  <td>'._('Summary').'</td>'.LF;
-      $out .= '  <td>'.$item['summary'].'</td>'.LF;
+      $out .= '  <td>'.htmlspecialchars($item['summary']).'</td>'.LF;
       $out .= '</tr>'.LF;
       $out .= '<tr>'.LF;
       if(!empty($item['filter'])) {
