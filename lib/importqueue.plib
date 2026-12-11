@@ -566,7 +566,7 @@ function queueFormatItems($typefilter = 'all', $openfilter = false) {
       $out .= t('  <td><a target="airt_queue" href="%url?action=showdetails&id=%id">%type</a></td>'.LF, array(
          '%url'=>BASEURL.'/importqueue.php',
          '%id'=>$id,
-         '%type'=>$element['type']));
+         '%type'=>htmlspecialchars($element['type'])));
 
       $print_cons=0;
       foreach ($constituencies as $c) {
@@ -587,7 +587,7 @@ function queueFormatItems($typefilter = 'all', $openfilter = false) {
       }
       $out .= t('  <td><a href="%base/search.php?qtype=host&action='.
          urlencode(_('Search')).'&q=%eip">%ip</a></td>'."\n", 
-         array('%ip'=>$element['cache_ip'],
+         array('%ip'=>htmlspecialchars($element['cache_ip']),
                '%base'=>BASEURL,
                '%eip'=>urlencode($element['cache_ip'])));
       $out .= '  <td>'.getMailtemplateSelection('template['.$element['id'].']', 
