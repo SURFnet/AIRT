@@ -178,7 +178,7 @@ function filter_cymru($input, &$output, $verbosity=FALSE)
 	$lines = explode("\n", $input);
 	foreach($lines as $line) {
 		$line = trim($line);
-		if($line === "" || $line{0} === '#') continue;
+		if($line === "" || $line[0] === '#') continue;
 		// category|address|asn|timestamp|optional_information|asninfo
 		$parts = explode('|', $line);
 		$incidents[] = [
