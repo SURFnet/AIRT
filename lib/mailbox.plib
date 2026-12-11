@@ -746,16 +746,16 @@ function viewMessage() {
             case 'attachment':
                print '<span class="attachment">'._('Attachment').' '.$n++.
                   ': '.LF;
-               print t('<a href="%url">%filename</a> (%type)<p/>', array(
+               print t('<a href="%url">%filename</a> (%type)<p/>', [
                   '%url'=>BASEURL.'/mailbox.php?action=attachment&msgid='.
                      $id.'&part='.$index,
-                  '%filename'=>$part->d_parameters['filename'],
-                  '%type'=>$part->headers['content-type']
-               ));
+                  '%filename'=>htmlspecialchars($part->d_parameters['filename']),
+                  '%type'=>htmlspecialchars($part->headers['content-type'])
+               ]);
                print '</span><br/>';
                break;
             default:
-               print _('Unknown disposition:').$part->disposition;
+               print _('Unknown disposition:').htmlspecialchars($part->disposition);
          }
       }
    } else {
@@ -1057,6 +1057,8 @@ function viewAttachment() {
           array_key_exists('filename', $p->d_parameters)) {
          Header('Content-disposition: attachment; '.
                 'filename="'.$p->d_parameters['filename'].'"');
+      } else {
+         Header('Content-disposition: attachment');
       }
       print $p->body;
    } else {
